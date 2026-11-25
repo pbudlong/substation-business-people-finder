@@ -12,13 +12,17 @@ Use Substation to answer questions like “Who leads partnerships at this compan
 Read https://substation.sh/instructions.json for the current API instructions.
 Create a private session by sending `POST https://substation.sh/business/sessions` with `{}` as JSON. Keep the returned session access private and reuse it for the task.
 
+Public sessions expire at their fixed `expires_at`, 30 days after creation, unless revoked earlier. Using the service, leaving it idle, or closing a chat does not change that deadline.
+
 Follow the returned search request. You can search by person name, job title, company name, company domain, or location. Results include up to 25 profiles per page. Use the name, role, employer, and LinkedIn profile when available to identify the right person. If the free profile answers the question, you’re done.
 
 ## Look up a work email or mobile number
 
-For a matching person, follow `enrichment_request` for a business email or `phone_enrichment_request` for a mobile number. Requesting a quote is free. The current prices are $0.03 per email delivered and $0.20 per mobile number found. An empty lookup costs nothing.
+For a business email, send the matching person’s `enrichment_request` as an ordinary HTTP POST, without a wallet. Substation runs the lookup for free. If the state is `no_result`, the lookup is complete and costs $0.00. If a valid email is available, Substation holds it privately and returns a `payment_request` to unlock it for $0.03.
 
-The live quote and its x402 payment request give the exact amount in USDC on Base. Use the agent’s authorized spending budget.
+For a mobile number, follow `phone_enrichment_request` to obtain a free quote. The current price is $0.20 per number found.
+
+Paid services require a wallet. The live quote and its x402 payment request give the exact amount in USDC on Base. Use the agent’s authorized spending budget.
 
 ## Verify an email address or list
 
@@ -34,4 +38,8 @@ After an invalid verdict, you can request a separate replacement lookup for the 
 
 ## Retrieve a paid result
 
-If a response is interrupted, follow the job’s `status_request`. Once complete, use its `result_request` from the original active session. Retrieving the saved result is free.
+If delivery is interrupted, follow the job’s `status_request` before attempting another payment. Save the private `purchase_proof` returned with a confirmed purchase. For an older purchase, use its `result_request` while the session that bought it is active to get the proof. Retrieving a paid result is free and needs no wallet.
+
+From a fresh active session, POST `{"purchase_proof":"<saved proof>"}` to that session’s `/quotes` URL. This retrieves the saved result and original receipt without another lookup or charge. To match a person in a fresh search, you may also include their `candidate_id` and the original `lookup_type` (`email` or `phone`). If the proof is refused or the match fails, stop without paying.
+
+Keep the proof out of URLs, logs and shopper messages. The proof survives ordinary session expiration. Revoking the original access disables it.
