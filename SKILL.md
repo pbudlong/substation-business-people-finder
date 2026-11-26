@@ -20,6 +20,8 @@ Follow the returned search request. You can search by person name, job title, co
 
 For a business email, send the matching person’s `enrichment_request` as an ordinary HTTP POST, without a wallet. Substation runs the lookup for free. If the state is `no_result`, the lookup is complete and costs $0.00. If a valid email is available, Substation holds it privately and returns a `payment_request` to unlock it for $0.03.
 
+For a wallet-directory email unlock, use the job ID from that free lookup. An empty request to the directory endpoint only quotes the registration price. A “No email found” outcome ends the lookup. “Already paid” means to GET the private `result_request` from the original quote for free. If the wallet shows a generic error, GET the original `status_request` directly and follow its outcome before retrying.
+
 For a mobile number, follow `phone_enrichment_request` to obtain a free quote. The current price is $0.20 per number found.
 
 Paid services require a wallet. The live quote and its x402 payment request give the exact amount in USDC on Base. Use the agent’s authorized spending budget.
