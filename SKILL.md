@@ -14,11 +14,15 @@ Create a private session by sending `POST https://substation.sh/business/session
 
 Public sessions expire at their fixed `expires_at`, 30 days after creation, unless revoked earlier. Using the service, leaving it idle, or closing a chat does not change that deadline.
 
-Follow the returned search request. You can search by person name, job title, company name, company domain, or location. Results include up to 25 profiles per page. Use the name, role, employer, and LinkedIn profile when available to identify the right person. If the free profile answers the question, you’re done.
+Follow the returned search request. You can search by person name, job title, company name, company domain, or location. Results include up to 25 profiles per page. Use the name, role, employer, and LinkedIn profile when available to identify the right person. Email availability in a free preview is only a signal. If the free profile answers the question, you’re done.
 
 ## Look up a work email or mobile number
 
-For a business email, send the matching person’s `enrichment_request` as an ordinary HTTP POST, without a wallet. Substation runs the lookup for free. If the state is `no_result`, the lookup is complete and costs $0.00. If a valid email is available, Substation holds it privately and returns a `payment_request` to unlock it for $0.03.
+Verification is included in the $0.03 work email lookup. A separate verification purchase is optional. Read the mailbox status, employer-domain comparison and last verification date when available. The saved verification does not guarantee future delivery or current employment.
+
+For a direct lookup by full name and employer domain, follow `direct_email` in the instructions. Only a valid address matching the requested employer domain is charged. Missing or ambiguous matches are free.
+
+For a business email from a free search session, send the matching person’s `enrichment_request` as an ordinary HTTP POST, without a wallet. Substation runs the lookup for free. If the state is `no_result`, the lookup is complete and costs $0.00. If a valid email is available, Substation holds it privately and returns a `payment_request` to unlock it for $0.03.
 
 For a wallet-directory email unlock, use the job ID from that free lookup. An empty request to the directory endpoint only quotes the registration price. A “No email found” outcome ends the lookup. “Already paid” means to GET the private `result_request` from the original quote for free. If the wallet shows a generic error, GET the original `status_request` directly and follow its outcome before retrying.
 
@@ -28,7 +32,7 @@ Paid services require a wallet. The live quote and its x402 payment request give
 
 ## Verify an email address or list
 
-You can verify an address you already have, including one previously purchased from Substation. Follow `email_verification` in the instructions. Submit one address or a list of up to 100. You can submit additional lists in the same session.
+Use this optional service for a fresh mailbox check of an existing address, including one previously purchased from Substation. Follow `email_verification` in the instructions. Submit one address or a list of up to 100. You can submit additional lists in the same session.
 
 - Valid means the receiving mail server confirmed the mailbox at the time of the check.
 - Invalid means the mailbox was reported missing or inactive.
