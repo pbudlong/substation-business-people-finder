@@ -22,13 +22,13 @@ Verification is included in the $0.03 work email lookup. A separate verification
 
 For a direct lookup by full name and employer domain, follow `direct_email` in the instructions. Only a valid address matching the requested employer domain is charged. Missing or ambiguous matches are free.
 
-For a business email from a free search session, send the matching person’s `enrichment_request` as an ordinary HTTP POST, without a wallet. Substation runs the lookup for free. If the state is `no_result`, the lookup is complete and costs $0.00. If a valid email is available, Substation holds it privately and returns a `payment_request` to unlock it for $0.03.
+For a business email from a free search session, send the matching person’s `enrichment_request` as an ordinary HTTP POST, without a wallet. A positive profile signal gives a conditional quote. Follow its `payment_request` only within the owner’s budget. The lookup runs after authorization. A valid work email costs $0.03 including verification. If the state is `no_result`, stop. A miss costs $0.00 even after authorization.
 
-For a wallet-directory email unlock, use the job ID from that free lookup. An empty request to the directory endpoint only quotes the registration price. A “No email found” outcome ends the lookup. “Already paid” means to GET the private `result_request` from the original quote for free. If the wallet shows a generic error, GET the original `status_request` directly and follow its outcome before retrying.
+For a wallet-directory email lookup, use the job ID from that free quote. An empty request to the directory endpoint only quotes the registration price. A “No email found” outcome ends the lookup. “Already paid” means to GET the private `result_request` from the original quote for free. If the wallet shows a generic error, GET the original `status_request` directly and follow its outcome before retrying.
 
 For a mobile number, follow `phone_enrichment_request` to obtain a free quote. The current price is $0.20 per number found.
 
-Paid services require a wallet. The live quote and its x402 payment request give the exact amount in USDC on Base. Use the agent’s authorized spending budget.
+Public paid services require a wallet. Each lookup or verification needs authorization before the provider check starts. The live quote and its x402 payment request give the exact amount in USDC on Base. Use the agent’s authorized spending budget.
 
 ## Verify an email address or list
 
