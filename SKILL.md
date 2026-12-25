@@ -1,6 +1,6 @@
 ---
 name: business-people-finder
-description: Find people by company or role, look up a person’s work email or mobile number, and verify business email addresses individually or in bulk. Substation offers free professional profile search and paid contact lookups.
+description: Find people by company or role, look up a person’s work email or phone number, and verify business email addresses individually or in bulk. Substation offers free professional profile search and paid contact lookups.
 ---
 
 # Business People Finder
@@ -16,7 +16,7 @@ Public sessions expire at their fixed `expires_at`, 30 days after creation, unle
 
 Follow the returned search request. You can search by person name, job title, company name, company domain, or location. Results include up to 25 profiles per page. Use the name, role, employer, and LinkedIn profile when available to identify the right person. Email availability in a free preview is only a signal. If the free profile answers the question, you’re done.
 
-## Look up a work email or mobile number
+## Look up a work email or phone number
 
 Verification is included in the $0.03 work email lookup. A separate verification purchase is optional. Read the mailbox status, employer-domain comparison and last verification date when available. The saved verification does not guarantee future delivery or current employment.
 
@@ -26,7 +26,7 @@ For a business email from a free search session, send the matching person’s `e
 
 For a wallet-directory email lookup, use the job ID from that free quote. An empty request to the directory endpoint only quotes the registration price. A “No email found” outcome ends the lookup. “Already paid” means to GET the private `result_request` from the original quote for free. If the wallet shows a generic error, GET the original `status_request` directly and follow its outcome before retrying.
 
-For a mobile number, follow `phone_enrichment_request` to obtain a free quote. The current price is $0.20 per number found.
+For a professional phone number, follow `phone_enrichment_request` to obtain a free quote. The current price is $0.20 USD per number returned. Mobile numbers are preferred. A landline, VoIP or other number may be returned. The charge applies even when the line type is uncertain. No number, no charge. Report the line type when available. For US and Canadian numbers, landline_or_mobile means either is possible. The last lookup date does not confirm ownership or reachability.
 
 Public paid services require a wallet. Each lookup or verification needs authorization before the provider check starts. The live quote and its x402 payment request give the exact amount in USDC on Base. Use the agent’s authorized spending budget.
 
